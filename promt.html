@@ -1,0 +1,21 @@
+<html>
+    <head>
+        <body>
+            <button onclick="alert('form submitted!')">Show alert</button>
+            <button onclick="confirmHandler()">show confirm</button>
+            <button onclick="promptHandler()">show prompt</button>
+            <script>
+            function confirmHandler()
+            {
+                const ok = confirm("delete file?");
+                alert(ok? "deleted.":"cancelled");
+            }
+            function promptHandler()
+            {
+                const name=prompt("your name?");
+                alert(name==null?"user cancelled.":"hello,"+name+"!");
+            }
+            </script>
+        </body>
+    </head>
+</html>

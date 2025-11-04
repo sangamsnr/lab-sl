@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup Form Validation</title>
+  <style>
+    #message {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Signup Form</h2>
+
+  <form id="signupForm" onsubmit="return validateForm()">
+    <!-- Name -->
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name"><br><br>
+
+    <!-- Email -->
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email"><br><br>
+
+    <!-- Contact Number -->
+    <label for="contact">Contact Number:</label><br>
+    <input type="tel" id="contact" name="contact" placeholder="10-digit number"><br><br>
+
+    <!-- Username -->
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" name="username"><br><br>
+
+    <!-- Password -->
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password"><br><br>
+
+    <!-- Submit Button -->
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <!-- Message -->
+  <p id="message"></p>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      const message = document.getElementById("message");
+      message.style.color = "red"; // default to red for errors
+
+      // Name validation
+      if (name === "") {
+        message.innerHTML = "Name field must not be empty.";
+        return false;
+      }
+
+      // Email validation (simple regex for example@gmail.com format)
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      if (!emailPattern.test(email)) {
+        message.innerHTML = "Email must be in the format example@gmail.com.";
+        return false;
+      }
+
+      // Contact Number validation (exactly 10 digits)
+      const contactPattern = /^[0-9]{10}$/;
+      if (!contactPattern.test(contact)) {
+        message.innerHTML = "Contact Number must be exactly 10 digits.";
+        return false;
+      }
+
+      // Username validation
+      if (username === "") {
+        message.innerHTML = "Username field must not be empty.";
+        return false;
+      }
+
+      // Password validation (minimum 6 characters)
+      if (password.length < 6) {
+        message.innerHTML = "Password must be at least 6 characters long.";
+        return false;
+      }
+
+      // If all validations pass
+      message.style.color = "green";
+      message.innerHTML = "Signup Successful!";
+      return false; // prevent actual form submission for demo
+    }
+  </script>
+</body>
+</html>

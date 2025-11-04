@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Even Numbers Finder</title>
+</head>
+<body>
+
+  <h2>Even Numbers from User Input</h2>
+  <p id="evenNumbers"></p>
+
+  <script>
+    let numbers = [];
+    let evenNumbers = [];
+
+    for (let i = 0; i < 6; i++) {
+      let input = prompt(`Enter number ${i + 1} of 6:`);
+      let number = parseInt(input);
+
+      if (!isNaN(number)) {
+        numbers.push(number);
+
+        if (number % 2 === 0) {
+          evenNumbers.push(number);
+        }
+      } else {
+        alert("That's not a valid number. Please enter an integer.");
+        i--; 
+      }
+    }
+    document.getElementById("evenNumbers").innerHTML =
+      "Even numbers: " + evenNumbers.join(", ");
+  </script>
+
+</body>
+</html>

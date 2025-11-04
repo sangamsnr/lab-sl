@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Number Validation</title>
+</head>
+<body>
+  <h2>Enter a number between 15 and 20</h2>
+
+  <!-- Step a: Input field -->
+  <input type="number" id="numInput" placeholder="Enter a number">
+  <button onclick="validateNumber()">Check</button>
+
+  <!-- Step c & d: Output -->
+  <div id="result"></div>
+
+  <script>
+    function validateNumber() {
+      // Get the value from input field
+      let num = document.getElementById("numInput").value;
+
+      // Convert string to number
+      num = Number(num);
+
+      // Step b: Check if in range
+      if (num >= 15 && num <= 20) {
+        document.getElementById("result").innerHTML = "Valid Input";
+      } else {
+        document.getElementById("result").innerHTML =
+          "Invalid Input! Enter a number between 15 and 20.";
+      }
+    }
+  </script>
+</body>
+</html>

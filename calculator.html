@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shopping Cart Price Calculator</title>
+</head>
+<body>
+  <h1>Shopping Cart</h1>
+  <button onclick="calculateTotal()">Enter Prices & Calculate</button>
+  <h2 id="result"></h2>
+
+  <script>
+    function calculateTotal() {
+      let prices = [];
+      let total = 0;
+
+      // take input for 5 items
+      for (let i = 0; i < 5; i++) {
+        let price = parseFloat(prompt("Enter price of item " + (i + 1) + ":"));
+        prices.push(price);
+        total += price; // add to total
+      }
+
+      // check discount condition
+      if (total > 500) {
+        document.getElementById("result").innerHTML =
+          "Total: " + total + " → You get a discount 🎉";
+      } else {
+        document.getElementById("result").innerHTML =
+          "Total: " + total + " → No discount";
+      }
+    }
+  </script>
+</body>
+</html>

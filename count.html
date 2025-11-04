@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Count Passing Students</title>
+</head>
+<body>
+  <h2>Passing Students Counter</h2>
+  <button onclick="countPassing()">Enter Marks & Count</button>
+  <h3 id="result"></h3>
+
+  <script>
+    function countPassing() {
+      let marks = [];
+      let passingCount = 0;
+
+      // take input for 7 students
+      for (let i = 0; i < 7; i++) {
+        let mark = parseInt(prompt("Enter marks of student " + (i + 1) + ":"));
+        marks.push(mark);
+
+        // check if pass
+        if (mark >= 40) {
+          passingCount++;
+        }
+      }
+
+      // display result
+      document.getElementById("result").innerHTML =
+        "Total Passed Students: " + passingCount;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Login System</title>
+</head>
+<body>
+  <script>
+    // Step a & b: Ask the user for 5 usernames and store in an array
+    let usernames = [];
+    for (let i = 0; i < 5; i++) {
+      let name = prompt("Enter username " + (i + 1) + ":");
+      usernames.push(name);
+    }
+
+    // Step c: Ask for login name
+    let loginName = prompt("Enter your login name:");
+
+    // Step d: Check if loginName exists in array
+    if (usernames.includes(loginName)) {
+      document.write("<h1>Welcome, " + loginName + "</h1>");
+    } else {
+      document.write("<h1>Access Denied</h1>");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Confirm Box Example</title>
+</head>
+<body>
+  <h2>Click the button to open a confirm box</h2>
+
+  <!-- Button -->
+  <button onclick="showConfirm()">Click Me</button>
+
+  <!-- Result message -->
+  <h3 id="result"></h3>
+
+  <script>
+    function showConfirm() {
+      // Show confirm dialog
+      let userChoice = confirm("Do you want to continue?");
+
+      // Check response
+      if (userChoice) {
+        document.getElementById("result").innerHTML = "You pressed OK";
+      } else {
+        document.getElementById("result").innerHTML = "You pressed Cancel";
+      }
+    }
+  </script>
+</body>
+</html>

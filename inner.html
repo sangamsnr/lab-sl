@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h1id">hello</h1>
+    <button id="but">click here</button>
+    <script>
+        let inhtml = document.getElementById("h1id");
+        // inhtml.style.backgroundColor = "green";
+        but = document.getElementById("but");
+        but.addEventListener("click", function(){
+            inhtml.innerHTML = "start";
+        })
+    </script>
+</body>
+</html>

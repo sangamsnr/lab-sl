@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="add10">Sum</button>
+    <h1 id="display">0</h1>
+
+    <script>
+        let button = document.getElementById("add10");
+        let display = document.getElementById("display");
+        button.addEventListener("click", () => {
+            let current = parseInt(display.textContent);
+            display.textContent = current + 10;
+        });
+    </script>
+</body>
+</html>

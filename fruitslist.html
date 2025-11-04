@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fruits List</title>
+</head>
+<body>
+  <h2>Fruit Names</h2>
+
+  <!-- Step b: Display fruits here -->
+  <ul id="fruitList"></ul>
+
+  <script>
+    // Step a: Create array of fruits
+    let fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
+
+    // Get the <ul> element
+    let list = document.getElementById("fruitList");
+
+    // Use forEach() to loop through array
+    fruits.forEach(function(fruit) {
+      let li = document.createElement("li");  // Create <li>
+      li.textContent = fruit;                 // Set text
+      list.appendChild(li);                   // Add to <ul>
+    });
+  </script>
+</body>
+</html>
